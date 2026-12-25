@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MapPin, ShieldCheck, Wallet } from "lucide-react";
+import { MapPin, Wallet } from "lucide-react";
+import { TammLogo } from "./TammLogo";
 import {
   DEFAULT_IQD_PER_USD,
   MIN_TRANSFER_IQD,
@@ -17,9 +18,7 @@ export function SiteFooter() {
               href="/"
               className="inline-flex items-center gap-2.5 text-[var(--text)]"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-fg)]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <TammLogo size={32} />
               <span className="[font-family:var(--font-cairo),sans-serif] text-xl font-bold">
                 تَمّ
               </span>

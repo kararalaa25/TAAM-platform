@@ -14,29 +14,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { TammLogo } from "./TammLogo";
 import { ThemeToggle } from "./ThemeToggle";
-
-function TammMark() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="32" height="32" rx="9" fill="var(--accent)" />
-      <path
-        d="M9.5 16.5L14 21L22.5 11.5"
-        stroke="var(--accent-fg)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 const NAV_ITEMS = [
   { href: "/", label: "الرئيسية", shortLabel: "الرئيسية", icon: Home },
@@ -109,7 +88,7 @@ export function SiteHeader() {
         <div className="relative mx-auto flex h-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-8">
           {/* Start (Right in RTL): Brand */}
           <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[var(--text)]">
-            <TammMark />
+            <TammLogo size={30} />
             <span className="[font-family:var(--font-cairo),sans-serif] text-xl font-bold tracking-tight">
               تَمّ
             </span>
