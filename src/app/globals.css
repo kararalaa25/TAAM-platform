@@ -51,12 +51,12 @@
   --text: #ededed;
   --text-soft: #d4d4d4;
   --text-muted: #8f8f8f;
-  --accent: #3ecf8e;
-  --accent-hover: #2eb87a;
-  --accent-fg: #0b1611;
-  --accent-soft: rgba(62, 207, 142, 0.12);
-  --accent-ring: rgba(62, 207, 142, 0.28);
-  --accent-glow: rgba(62, 207, 142, 0.18);
+  --accent: #f38020;
+  --accent-hover: #e06e10;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(243, 128, 32, 0.14);
+  --accent-ring: rgba(243, 128, 32, 0.32);
+  --accent-glow: rgba(243, 128, 32, 0.22);
   --grid-line: rgba(255, 255, 255, 0.045);
   --stats-from: #ffffff;
   --stats-to: #7a7a7a;
