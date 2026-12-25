@@ -198,7 +198,10 @@ export default async function ServiceDetailPage({
 
             {/* Seller Card */}
             {service.seller && (
-              <div className="rounded-3xl border border-white/10 bg-[#171717] p-6">
+              <Link
+                href={`/u/${service.seller.username || service.seller.id}`}
+                className="block rounded-3xl border border-white/10 bg-[#171717] p-6 transition hover:border-[#ec6b2f]/40"
+              >
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#ec6b2f]/15 text-lg font-bold text-[#ec6b2f] ring-1 ring-[#ec6b2f]/25">
                     {service.seller.full_name.slice(0, 1)}
@@ -224,7 +227,7 @@ export default async function ServiceDetailPage({
                     {service.seller.bio}
                   </p>
                 )}
-              </div>
+              </Link>
             )}
           </div>
         </aside>

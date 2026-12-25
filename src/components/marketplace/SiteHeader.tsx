@@ -6,6 +6,7 @@ import {
   Home,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Menu,
   Search,
   Shield,
@@ -41,6 +42,7 @@ function TammMark() {
 const NAV_ITEMS = [
   { href: "/", label: "الرئيسية", icon: Home },
   { href: "/services", label: "الخدمات", icon: Search },
+  { href: "/requests", label: "طلبات الخدمات", icon: Megaphone },
   { href: "/wallet", label: "المحفظة", icon: Wallet },
 ];
 
