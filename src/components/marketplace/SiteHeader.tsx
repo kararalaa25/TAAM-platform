@@ -87,11 +87,12 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 h-16 border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-md">
         <div className="relative mx-auto flex h-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-8">
           {/* Start (Right in RTL): Brand */}
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[var(--text)]">
-            <TammLogo size={30} />
-            <span className="[font-family:var(--font-cairo),sans-serif] text-xl font-bold tracking-tight">
-              تَمّ
-            </span>
+          <Link
+            href="/"
+            aria-label="تَمّ — الرئيسية"
+            className="flex shrink-0 items-center text-[var(--text)]"
+          >
+            <TammLogo size={34} />
           </Link>
 
           {/* Center: True-centered floating pill nav (desktop) */}
