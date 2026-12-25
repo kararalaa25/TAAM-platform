@@ -85,7 +85,6 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs">
           <p>© {new Date().getFullYear()} تَمّ — جميع الحقوق محفوظة.</p>
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[11px] opacity-70">MVP v0.1.0</span>
             <span>ضمان مالي ذري • 72 ساعة</span>
           </div>
         </div>
