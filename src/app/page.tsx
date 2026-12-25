@@ -5,6 +5,7 @@ import { HeroSearch } from "@/components/marketplace/HeroSearch";
 import { ServiceCard } from "@/components/marketplace/ServiceCard";
 import { getCategories, getServices } from "@/lib/catalog";
 import { MIN_TRANSFER_IQD, PLATFORM_FEE_PERCENT } from "@/lib/constants";
+import { CATEGORY_SUBCATEGORIES } from "@/lib/subcategories";
 
 export default async function HomePage() {
   const [categories, { services, isPreview }] = await Promise.all([
@@ -137,22 +138,30 @@ export default async function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/services?category=${cat.slug}`}
-              className="group rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface-glass)] p-1 transition hover:border-[var(--accent-ring)] hover:shadow-sm"
-            >
-              <div className="flex flex-col items-center gap-3 rounded-[1.2rem] border border-[var(--border-subtle)] bg-[var(--surface)] p-5 text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent-ring)] transition group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)]">
-                  <CategoryIcon name={cat.icon} className="h-5 w-5" />
-                </span>
-                <span className="text-sm font-bold text-[var(--text)]">
-                  {cat.name_ar}
-                </span>
-              </div>
-            </Link>
-          ))}
+          {categories.map((cat) => {
+            const previewSubs = (CATEGORY_SUBCATEGORIES[cat.slug] ?? []).slice(0, 2);
+            return (
+              <Link
+                key={cat.slug}
+                href={`/services?category=${cat.slug}`}
+                className="group rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface-glass)] p-1 transition hover:border-[var(--accent-ring)] hover:shadow-sm"
+              >
+                <div className="flex h-full flex-col items-center gap-2.5 rounded-[1.2rem] border border-[var(--border-subtle)] bg-[var(--surface)] p-5 text-center">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent-ring)] transition group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)]">
+                    <CategoryIcon name={cat.icon} className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm font-bold text-[var(--text)]">
+                    {cat.name_ar}
+                  </span>
+                  {previewSubs.length > 0 && (
+                    <span className="line-clamp-1 text-[11px] text-[var(--text-muted)]">
+                      {previewSubs.join("، ")}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

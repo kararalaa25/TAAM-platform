@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { CategoriesMenu } from "./CategoriesMenu";
 import { TammLogo } from "./TammLogo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -87,13 +88,16 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 h-16 border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-md">
         <div className="relative mx-auto flex h-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-8">
           {/* Start (Right in RTL): Brand */}
-          <Link
-            href="/"
-            aria-label="تَمّ — الرئيسية"
-            className="flex shrink-0 items-center text-[var(--text)]"
-          >
-            <TammLogo size={34} />
-          </Link>
+          <div className="flex shrink-0 items-center gap-3">
+            <Link
+              href="/"
+              aria-label="تَمّ — الرئيسية"
+              className="flex shrink-0 items-center text-[var(--text)]"
+            >
+              <TammLogo size={34} />
+            </Link>
+            <CategoriesMenu />
+          </div>
 
           {/* Center: True-centered floating pill nav (desktop) */}
           <nav
