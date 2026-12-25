@@ -3,15 +3,15 @@ export interface WhatsAppSendResult {
   error?: string;
 }
 
-export async function sendWhatsAppAdminAlert(
+export async function sendWhatsAppMessage(
+  to: string,
   message: string
 ): Promise<WhatsAppSendResult> {
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
   const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
-  const adminNumber = process.env.ADMIN_WHATSAPP_NUMBER;
 
-  if (!phoneNumberId || !accessToken || !adminNumber) {
-    return { ok: false, error: "WhatsApp env vars are not configured." };
+  if (!phoneNumberId || !accessToken || !to) {
+    return { ok: false, error: "WhatsApp env vars or recipient missing." };
   }
 
   try {
@@ -25,7 +25,7 @@ export async function sendWhatsAppAdminAlert(
         },
         body: JSON.stringify({
           messaging_product: "whatsapp",
-          to: adminNumber.replace(/[^\d]/g, ""),
+          to: to.replace(/[^\d]/g, ""),
           type: "text",
           text: { body: message.slice(0, 1000) },
         }),
@@ -44,4 +44,11 @@ export async function sendWhatsAppAdminAlert(
       error: err instanceof Error ? err.message : "Network error",
     };
   }
+}
+
+export async function sendWhatsAppAdminAlert(
+  message: string
+): Promise<WhatsAppSendResult> {
+  const adminNumber = process.env.ADMIN_WHATSAPP_NUMBER ?? "";
+  return sendWhatsAppMessage(adminNumber, message);
 }

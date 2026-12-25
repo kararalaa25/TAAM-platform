@@ -81,6 +81,15 @@ export function ServiceExtrasPicker({
 
       const orderId = (data as { id?: string } | null)?.id;
       if (orderId) {
+        fetch("/api/admin/notify-whatsapp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "new_order",
+            amountIqd: totalIqd,
+            reference: orderId.slice(0, 8),
+          }),
+        }).catch(() => {});
         router.push(`/orders/${orderId}`);
       }
     } finally {

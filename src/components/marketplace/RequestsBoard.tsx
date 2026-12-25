@@ -137,6 +137,15 @@ export function RequestsBoard({
       }
 
       setRequests((prev) => [data as unknown as ServiceRequestItem, ...prev]);
+      fetch("/api/admin/notify-whatsapp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "new_request",
+          amountIqd: Math.floor(Number(budget)),
+          reference: title.trim(),
+        }),
+      }).catch(() => {});
       setTitle("");
       setDescription("");
       setShowForm(false);

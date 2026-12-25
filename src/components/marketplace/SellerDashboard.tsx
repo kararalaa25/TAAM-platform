@@ -150,6 +150,15 @@ export function SellerDashboard({
       }
 
       setServices((prev) => [data as DashboardService, ...prev]);
+      fetch("/api/admin/notify-whatsapp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "new_service",
+          amountIqd: price,
+          reference: title.trim(),
+        }),
+      }).catch(() => {});
       setTitle("");
       setDescription("");
       setInstructions("");
