@@ -46,6 +46,25 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
+  // Require an Iraqi phone number before using wallet, dashboard, or orders.
+  const requiresPhone = ["/orders", "/wallet", "/dashboard"].some((prefix) =>
+    pathname.startsWith(prefix)
+  );
+  if (user && requiresPhone) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("phone")
+      .eq("id", user.id)
+      .single();
+
+    if (!profile?.phone || profile.phone.trim().length < 10) {
+      const onboardingUrl = request.nextUrl.clone();
+      onboardingUrl.pathname = "/onboarding";
+      onboardingUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(onboardingUrl);
+    }
+  }
+
   return response;
 }
 
