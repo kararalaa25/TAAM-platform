@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tamm-marketplace",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "r2_buckets": [
+    {
+      "binding": "R2_PUBLIC",
+      "bucket_name": "tamm-public-media"
+    },
+    {
+      "binding": "R2_PRIVATE",
+      "bucket_name": "tamm-private-files"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-vazirmatn), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-cairo: var(--font-cairo), sans-serif;
+  --color-brand: #ec6b2f;
+  --color-brand-soft: #522404;
+  --color-chrome: #191919;
+  --color-chrome-header: #1a1a1a;
+  --color-surface: #171717;
+  --color-background: #0a0a0a;
+  --color-foreground: #fafafa;
+  --color-muted-foreground: #a1a1a1;
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+  --color-chrome-border: rgba(255, 255, 255, 0.09);
+  --max-width-content: 1500px;
+}
+
+:root {
+  --brand: #ec6b2f;
+  --brand-soft: #522404;
+  --chrome: #191919;
+  --chrome-border: rgba(255, 255, 255, 0.09);
+  --surface: #171717;
+  --muted-fg: #a1a1a1;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: linear-gradient(to bottom, #1c1c1c 0%, #161616 42%, #101010 100%);
+  background-attachment: fixed;
+  color: #fafafa;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.brand-pill {
+  background-color: var(--brand);
+  color: #ffffff;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.brand-pill:hover {
+  filter: brightness(0.93);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(75% 72% at 50% 28%, black, transparent);
+  -webkit-mask-image: radial-gradient(75% 72% at 50% 28%, black, transparent);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.stats-number {
+  background: linear-gradient(to bottom, #ffffff 30%, #a1a1a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
