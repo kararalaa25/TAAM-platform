@@ -8,7 +8,6 @@
 /out/
 /.open-next/
 /.wrangler/
-cloudflare-env.d.ts
 
 # Env files
 .env
