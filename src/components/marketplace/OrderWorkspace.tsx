@@ -97,6 +97,17 @@ export function OrderWorkspace({
       } else if (previewNextStatus) {
         setOrder((prev) => ({ ...prev, status: previewNextStatus }));
       }
+      if (name === "open_dispute") {
+        fetch("/api/admin/notify-whatsapp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "dispute",
+            amountIqd: order.total_price_iqd,
+            reference: order.id.slice(0, 8),
+          }),
+        }).catch(() => {});
+      }
       setFeedback({ type: "success", text: successMsg });
     } finally {
       setBusy(false);

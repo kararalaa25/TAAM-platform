@@ -151,6 +151,15 @@ export function WalletPanel({
         if (data) {
           setTransfers((prev) => [data as WalletTransfer, ...prev]);
         }
+        fetch("/api/admin/notify-whatsapp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "deposit",
+            amountIqd,
+            reference: `${method} / ${accountRef.trim()}`,
+          }),
+        }).catch(() => {});
         setReceiptFile(null);
         setAccountRef("");
         setMessage({
@@ -173,6 +182,15 @@ export function WalletPanel({
         if (data) {
           setTransfers((prev) => [data as WalletTransfer, ...prev]);
         }
+        fetch("/api/admin/notify-whatsapp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "withdrawal",
+            amountIqd,
+            reference: `${method} / ${accountRef.trim()}`,
+          }),
+        }).catch(() => {});
         setWallet((prev) => ({
           ...prev,
           available_iqd: prev.available_iqd - amountIqd,
