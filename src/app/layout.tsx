@@ -42,7 +42,7 @@ export default function RootLayout({
         <ThemeProvider>
           <CurrencyProvider>
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 pb-20 lg:pb-0">{children}</main>
             <SiteFooter />
           </CurrencyProvider>
         </ThemeProvider>
