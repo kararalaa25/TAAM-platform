@@ -206,12 +206,12 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Mobile Bottom Icon Navigation Bar */}
+      {/* Mobile Floating Pill Bottom Navigation Bar */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md pb-[env(safe-area-inset-bottom)] lg:hidden"
         aria-label="التنقل السفلي"
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-4 items-center px-2">
+        <div className="grid grid-cols-4 items-center gap-1 rounded-full border border-white/10 bg-[#222222]/95 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md">
           {NAV_ITEMS.map(({ href, shortLabel, icon: Icon }) => {
             const active =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -219,19 +219,13 @@ export function SiteHeader() {
               <Link
                 key={href}
                 href={href}
-                className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition ${
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[11px] font-semibold transition ${
                   active
-                    ? "text-[var(--accent)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                    ? "bg-[var(--accent)] text-white shadow-sm"
+                    : "text-[#a3a3a3] hover:text-white"
                 }`}
               >
-                <span
-                  className={`inline-flex h-7 w-12 items-center justify-center rounded-full transition ${
-                    active ? "bg-[var(--accent-soft)]" : ""
-                  }`}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 <span>{shortLabel}</span>
               </Link>
             );
