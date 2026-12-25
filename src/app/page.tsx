@@ -26,36 +26,39 @@ export default async function HomePage() {
 
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#d4d4d4] sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-[#ec6b2f] shadow-[0_0_10px_#ec6b2f]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-medium text-[var(--text-soft)] shadow-xs sm:text-sm">
+            <span
+              className="h-2 w-2 rounded-full bg-[var(--accent)]"
+              style={{ boxShadow: "0 0 10px var(--accent)" }}
+            />
             <span>
               مصمَّمة لـ{" "}
-              <span className="font-bold text-[#ec6b2f]">أصحاب المشاريع</span>{" "}
+              <span className="font-bold text-[var(--accent)]">أصحاب المشاريع</span>{" "}
               في العراق
             </span>
           </div>
 
           {/* Display Headline */}
-          <h1 className="mt-6 text-[2.25rem] font-black leading-[1.22] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="mt-6 text-[2.25rem] font-black leading-[1.22] tracking-tight text-[var(--text)] sm:text-6xl lg:text-[4.25rem]">
             حيث تلتقي كفاءات العراق{" "}
-            <span className="text-[#ec6b2f]">بالخدمات المصغرة</span>.
+            <span className="text-[var(--accent)]">بالخدمات المصغرة</span>.
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#a1a1a1] sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
             تَمّ يجمع المستقلين المحترفين بأصحاب المشاريع في العراق، بضمان مالي
             ذري ودفع محلي عبر زين كاش وكي كارد.
           </p>
 
           <HeroSearch />
 
-          {/* Stats Row with Rotated Orange Diamond */}
-          <div className="relative mx-auto mt-14 max-w-2xl border-t border-white/10 pt-10">
+          {/* Stats Row with Rotated Diamond */}
+          <div className="relative mx-auto mt-14 max-w-2xl border-t border-[var(--border)] pt-10">
             <div className="grid grid-cols-2 items-center gap-4">
               <div>
                 <p className="stats-number text-4xl font-black tabular-nums sm:text-6xl">
                   10
                 </p>
-                <p className="mt-2 text-xs text-[#a1a1a1] sm:text-sm">
+                <p className="mt-2 text-xs text-[var(--text-muted)] sm:text-sm">
                   تصنيفات رقمية متكاملة
                 </p>
               </div>
@@ -63,13 +66,14 @@ export default async function HomePage() {
                 <p className="stats-number text-4xl font-black tabular-nums sm:text-6xl">
                   18
                 </p>
-                <p className="mt-2 text-xs text-[#a1a1a1] sm:text-sm">
+                <p className="mt-2 text-xs text-[var(--text-muted)] sm:text-sm">
                   محافظة عراقية مغطّاة
                 </p>
               </div>
             </div>
             <span
-              className="pointer-events-none absolute start-1/2 top-1/2 mt-5 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#ec6b2f] shadow-[0_0_16px_rgba(236,107,47,0.9)]"
+              className="pointer-events-none absolute start-1/2 top-1/2 mt-5 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--accent)]"
+              style={{ boxShadow: "0 0 14px var(--accent)" }}
               aria-hidden="true"
             />
           </div>
@@ -77,7 +81,7 @@ export default async function HomePage() {
 
         {/* Live Services Ticker */}
         <div className="mt-14">
-          <p className="mb-4 flex items-center justify-center gap-2 text-xs font-medium text-[#a1a1a1]">
+          <p className="mb-4 flex items-center justify-center gap-2 text-xs font-medium text-[var(--text-muted)]">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
             أحدث الخدمات المضافة في المنصة
           </p>
@@ -87,16 +91,19 @@ export default async function HomePage() {
                 <Link
                   key={`${item.id}-${idx}`}
                   href={`/services/${item.id}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-[#d4d4d4] transition hover:border-[#ec6b2f]/50 hover:text-white"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs text-[var(--text-soft)] shadow-xs transition hover:border-[var(--accent-ring)] hover:text-[var(--text)]"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ec6b2f]" />
-                  <span className="font-semibold text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                  <span className="font-semibold text-[var(--text)]">
                     {item.category?.name_ar}
                   </span>
-                  <span className="text-[#a1a1a1]">•</span>
+                  <span className="text-[var(--text-muted)]">•</span>
                   <span className="max-w-[220px] truncate">{item.title}</span>
-                  <span className="inline-flex items-center gap-0.5 text-[#a1a1a1]">
-                    <MapPin className="h-3 w-3 text-[#ec6b2f]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-0.5 text-[var(--text-muted)]">
+                    <MapPin
+                      className="h-3 w-3 text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
                     {item.governorate}
                   </span>
                 </Link>
@@ -113,16 +120,16 @@ export default async function HomePage() {
       >
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="inline-flex items-center rounded-full bg-[#ec6b2f]/10 px-3 py-1 text-xs font-semibold text-[#ec6b2f] ring-1 ring-[#ec6b2f]/20">
+            <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent-ring)]">
               التصنيفات
             </span>
-            <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-[var(--text)] sm:text-4xl">
               كل ما تحتاجه لتنمية مشروعك.
             </h2>
           </div>
           <Link
             href="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#ec6b2f] transition hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--accent)] transition hover:opacity-80"
           >
             تصفّح الكتالوج الكامل
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -134,13 +141,13 @@ export default async function HomePage() {
             <Link
               key={cat.slug}
               href={`/services?category=${cat.slug}`}
-              className="group rounded-[1.5rem] border border-white/10 bg-white/[0.02] p-1 transition hover:border-[#ec6b2f]/40"
+              className="group rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface-glass)] p-1 transition hover:border-[var(--accent-ring)] hover:shadow-sm"
             >
-              <div className="flex flex-col items-center gap-3 rounded-[1.2rem] border border-white/[0.06] bg-[#171717] p-5 text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#ec6b2f]/12 text-[#ec6b2f] ring-1 ring-[#ec6b2f]/20 transition group-hover:bg-[#ec6b2f] group-hover:text-white">
+              <div className="flex flex-col items-center gap-3 rounded-[1.2rem] border border-[var(--border-subtle)] bg-[var(--surface)] p-5 text-center">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent-ring)] transition group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)]">
                   <CategoryIcon name={cat.icon} className="h-5 w-5" />
                 </span>
-                <span className="text-sm font-bold text-white">
+                <span className="text-sm font-bold text-[var(--text)]">
                   {cat.name_ar}
                 </span>
               </div>
@@ -155,15 +162,15 @@ export default async function HomePage() {
         className="mx-auto max-w-[1500px] px-6 py-12 lg:py-16"
       >
         <div className="mb-10 max-w-2xl">
-          <span className="inline-flex items-center rounded-full bg-[#ec6b2f]/10 px-3 py-1 text-xs font-semibold text-[#ec6b2f] ring-1 ring-[#ec6b2f]/20">
+          <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent-ring)]">
             كيف تعمل المنصة
           </span>
-          <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-[var(--text)] sm:text-4xl">
             ثلاث خطوات بسيطة لإنجاز عملك بأمان.
           </h2>
         </div>
 
-        <ol className="grid gap-8 border-t border-white/10 pt-10 md:grid-cols-3">
+        <ol className="grid gap-8 border-t border-[var(--border)] pt-10 md:grid-cols-3">
           {[
             {
               step: "01",
@@ -183,16 +190,17 @@ export default async function HomePage() {
           ].map((item) => (
             <li key={item.step} className="relative pt-2">
               <span
-                className="pointer-events-none absolute -top-[45px] start-0 h-2.5 w-2.5 rotate-45 bg-[#ec6b2f] shadow-[0_0_12px_rgba(236,107,47,0.85)]"
+                className="pointer-events-none absolute -top-[45px] start-0 h-2.5 w-2.5 rotate-45 bg-[var(--accent)]"
+                style={{ boxShadow: "0 0 10px var(--accent)" }}
                 aria-hidden="true"
               />
-              <span className="font-mono text-xs font-semibold text-[#ec6b2f]">
+              <span className="font-mono text-xs font-bold text-[var(--accent)]">
                 {item.step}
               </span>
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
+              <h3 className="mt-2 text-xl font-bold tracking-tight text-[var(--text)]">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm leading-7 text-[#a1a1a1]">
+              <p className="mt-2 text-sm leading-7 text-[var(--text-muted)]">
                 {item.desc}
               </p>
             </li>
@@ -204,21 +212,21 @@ export default async function HomePage() {
       <section className="mx-auto max-w-[1500px] px-6 py-12 lg:py-16">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="inline-flex items-center rounded-full bg-[#ec6b2f]/10 px-3 py-1 text-xs font-semibold text-[#ec6b2f] ring-1 ring-[#ec6b2f]/20">
+            <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent-ring)]">
               خدمات مختارة
             </span>
-            <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black leading-[1.3] tracking-tight text-[var(--text)] sm:text-4xl">
               خدمات مميزة من مستقلين موثقين.
             </h2>
             {isPreview && (
-              <p className="mt-2 text-sm text-[#a1a1a1]">
-                بيانات معاينة محلية — اربط Supabase لعرض الخدمات الحقيقية.
+              <p className="mt-2 text-sm text-[var(--text-muted)]">
+                بيانات معاينة محلية — أضف خدمات حقيقية من لوحة البائع لتظهر هنا.
               </p>
             )}
           </div>
           <Link
             href="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#ec6b2f] transition hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--accent)] transition hover:opacity-80"
           >
             عرض جميع الخدمات
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -235,39 +243,39 @@ export default async function HomePage() {
       {/* Trust Highlights */}
       <section className="mx-auto max-w-[1500px] px-6 py-6">
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-3xl border border-white/10 bg-[#171717] p-6">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ec6b2f]/15 text-[#ec6b2f]">
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-bold text-white">
+            <h3 className="mt-4 text-lg font-bold text-[var(--text)]">
               ضمان مالي ذري (Escrow)
             </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#a1a1a1]">
+            <p className="mt-1.5 text-sm leading-6 text-[var(--text-muted)]">
               لا تُصرف أموالك إلا بعد موافقتك على التسليم، مع حماية كاملة ضد
               مشاركة أرقام التواصل قبل بدء الطلب.
             </p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#171717] p-6">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ec6b2f]/15 text-[#ec6b2f]">
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <Wallet className="h-5 w-5" aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-bold text-white">
+            <h3 className="mt-4 text-lg font-bold text-[var(--text)]">
               زين كاش وكي كارد
             </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#a1a1a1]">
+            <p className="mt-1.5 text-sm leading-6 text-[var(--text-muted)]">
               إيداع وسحب محلي بحد أدنى{" "}
               {MIN_TRANSFER_IQD.toLocaleString("en-US")} د.ع وبعمولة بائع{" "}
               {PLATFORM_FEE_PERCENT}% فقط.
             </p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#171717] p-6">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ec6b2f]/15 text-[#ec6b2f]">
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-bold text-white">
+            <h3 className="mt-4 text-lg font-bold text-[var(--text)]">
               تغطية كل العراق
             </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#a1a1a1]">
+            <p className="mt-1.5 text-sm leading-6 text-[var(--text-muted)]">
               فلتر الخدمات بسهولة حسب 18 محافظة عراقية واعرض الأسعار بالدينار
               أو الدولار بضغطة واحدة.
             </p>
@@ -277,16 +285,20 @@ export default async function HomePage() {
 
       {/* Pre-Footer CTA Card */}
       <section className="mx-auto max-w-[1500px] px-6 py-16">
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#151515] px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] px-6 py-16 text-center shadow-sm sm:px-12 sm:py-20">
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(60%_100%_at_50%_100%,rgba(236,107,47,0.28),transparent)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-56"
+            style={{
+              background:
+                "radial-gradient(60% 100% at 50% 100%, var(--accent-glow), transparent)",
+            }}
             aria-hidden="true"
           />
           <div className="relative mx-auto max-w-2xl">
-            <h2 className="text-3xl font-black leading-[1.18] tracking-tight text-white sm:text-5xl">
+            <h2 className="text-3xl font-black leading-[1.18] tracking-tight text-[var(--text)] sm:text-5xl">
               هل أنت مستعد لإنجاز مشروعك القادم في العراق؟
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#a1a1a1] sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--text-muted)] sm:text-base">
               انضم الآن إلى تَمّ واشترِ أو بِع الخدمات الرقمية المصغرة بكل أمان
               وشفافية.
             </p>
@@ -299,7 +311,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/5 px-7 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-glass)] px-7 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--surface-elevated)]"
               >
                 تصفّح الخدمات
               </Link>

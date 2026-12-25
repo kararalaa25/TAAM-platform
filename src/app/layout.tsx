@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cairo, Vazirmatn } from "next/font/google";
 import { CurrencyProvider } from "@/components/marketplace/CurrencyProvider";
+import { ThemeProvider } from "@/components/marketplace/ThemeProvider";
 import { SiteHeader } from "@/components/marketplace/SiteHeader";
 import { SiteFooter } from "@/components/marketplace/SiteFooter";
 import "./globals.css";
@@ -34,14 +35,17 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
+      suppressHydrationWarning
       className={`${vazirmatn.variable} ${cairo.variable} dark`}
     >
-      <body className="min-h-screen flex flex-col font-sans text-[#fafafa] antialiased">
-        <CurrencyProvider>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </CurrencyProvider>
+      <body className="min-h-screen flex flex-col font-sans antialiased">
+        <ThemeProvider>
+          <CurrencyProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </CurrencyProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

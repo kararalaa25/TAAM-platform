@@ -12,10 +12,13 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
   return (
     <Link
       href={`/services/${service.id}`}
-      className="group flex flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.02] p-1.5 transition hover:border-[#ec6b2f]/40"
+      className="group flex flex-col rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface-glass)] p-1.5 transition hover:border-[var(--accent-ring)] hover:shadow-md"
     >
-      <div className="flex flex-1 flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.07] bg-[#171717]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#231914] via-[#1c1a19] to-[#111111]">
+      <div className="flex flex-1 flex-col overflow-hidden rounded-[1.4rem] border border-[var(--border-subtle)] bg-[var(--surface)]">
+        <div
+          className="relative aspect-[16/10] w-full overflow-hidden"
+          style={{ background: "var(--surface-banner)" }}
+        >
           {service.thumbnail_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -25,63 +28,68 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2.5">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#ec6b2f]/15 text-[#ec6b2f] ring-1 ring-[#ec6b2f]/25">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent-ring)]">
                 <CategoryIcon
                   name={service.category?.icon ?? "Briefcase"}
                   className="h-6 w-6"
                 />
               </span>
-              <span className="text-xs font-medium text-[#a1a1a1]">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 {service.category?.name_ar ?? "خدمة رقمية"}
               </span>
             </div>
           )}
-          <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0a0a0a]/80 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
-            <MapPin className="h-3 w-3 text-[#ec6b2f]" aria-hidden="true" />
+          <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-2.5 py-1 text-xs font-medium text-[var(--text)] backdrop-blur-sm">
+            <MapPin className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
             {service.governorate}
           </span>
         </div>
 
         <div className="flex flex-1 flex-col p-5">
           <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
-            <span className="truncate font-medium text-[#ec6b2f]">
+            <span className="truncate font-semibold text-[var(--accent)]">
               {service.category?.name_ar ?? "خدمات"}
             </span>
             <span className="inline-flex shrink-0 items-center gap-1">
-              <Star className="h-3.5 w-3.5 fill-[#ec6b2f] text-[#ec6b2f]" aria-hidden="true" />
-              <span className="font-semibold text-white">
+              <Star
+                className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              <span className="font-semibold text-[var(--text)]">
                 {Number(service.rating_avg || 0).toFixed(1)}
               </span>
-              <span className="text-[#a1a1a1]">({service.rating_count})</span>
+              <span className="text-[var(--text-muted)]">
+                ({service.rating_count})
+              </span>
             </span>
           </div>
 
-          <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-6 text-white transition group-hover:text-[#ec6b2f]">
+          <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-6 text-[var(--text)] transition group-hover:text-[var(--accent)]">
             {service.title}
           </h3>
 
-          <div className="mt-3.5 flex items-center gap-2 text-xs text-[#a1a1a1]">
-            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 font-bold text-white">
+          <div className="mt-3.5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--surface-elevated)] font-bold text-[var(--text)]">
               {(service.seller?.full_name ?? "ب").slice(0, 1)}
             </span>
-            <span className="truncate text-[#d4d4d4]">
+            <span className="truncate text-[var(--text-soft)]">
               {service.seller?.full_name ?? "بائع موثوق"}
             </span>
             {service.seller?.is_kyc_verified && (
               <BadgeCheck
-                className="h-4 w-4 shrink-0 text-[#ec6b2f]"
+                className="h-4 w-4 shrink-0 text-[var(--accent)]"
                 aria-label="هوية موثقة"
               />
             )}
           </div>
 
-          <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-3.5 mt-4">
-            <span className="inline-flex items-center gap-1 text-xs text-[#a1a1a1]">
+          <div className="mt-auto mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5">
+            <span className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)]">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               {service.delivery_days} يوم
             </span>
-            <span className="text-sm font-bold text-white">
-              <span className="me-1 text-xs font-normal text-[#a1a1a1]">
+            <span className="text-sm font-bold text-[var(--text)]">
+              <span className="me-1 text-xs font-normal text-[var(--text-muted)]">
                 تبدأ من
               </span>
               {format(service.price_iqd)}

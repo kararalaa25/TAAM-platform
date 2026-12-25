@@ -36,14 +36,15 @@ export default async function ServicesPage({
     <div className="mx-auto max-w-[1500px] px-6 py-10 sm:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center rounded-full bg-[#ec6b2f]/10 px-3 py-1 text-xs font-semibold text-[#ec6b2f] ring-1 ring-[#ec6b2f]/20">
+          <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent-ring)]">
             الكتالوج
           </span>
-          <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-black text-[var(--text)] sm:text-4xl">
             تصفح الخدمات
           </h1>
-          <p className="mt-1.5 text-sm text-[#a1a1a1]">
-            تم العثور على <strong className="text-white">{services.length}</strong>{" "}
+          <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+            تم العثور على{" "}
+            <strong className="text-[var(--text)]">{services.length}</strong>{" "}
             خدمة{isPreview ? " (وضع المعاينة المحلية)" : ""}
           </p>
         </div>
@@ -55,7 +56,7 @@ export default async function ServicesPage({
           params.maxDays) && (
           <Link
             href="/services"
-            className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-[#d4d4d4] transition hover:bg-white/10 hover:text-white"
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-1.5 text-xs font-semibold text-[var(--text-soft)] transition hover:text-[var(--text)]"
           >
             مسح الفلاتر
           </Link>
@@ -68,23 +69,23 @@ export default async function ServicesPage({
           <form
             action="/services"
             method="GET"
-            className="sticky top-22 space-y-4 rounded-3xl border border-white/10 bg-[#171717] p-5"
+            className="sticky top-22 space-y-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs"
           >
-            <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3 text-sm font-bold text-white">
-              <Filter className="h-4 w-4 text-[#ec6b2f]" aria-hidden="true" />
+            <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-3 text-sm font-bold text-[var(--text)]">
+              <Filter className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
               تصفية النتائج
             </div>
 
             <div>
               <label
                 htmlFor="filter-q"
-                className="mb-1.5 block text-xs font-semibold text-[#d4d4d4]"
+                className="mb-1.5 block text-xs font-semibold text-[var(--text-soft)]"
               >
                 كلمة البحث
               </label>
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a1a1a1]"
+                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                   aria-hidden="true"
                 />
                 <input
@@ -93,7 +94,7 @@ export default async function ServicesPage({
                   type="search"
                   defaultValue={params.q ?? ""}
                   placeholder="ابحث عن خدمة..."
-                  className="h-10 w-full rounded-full border border-white/15 bg-white/[0.04] pe-3 ps-9 text-sm text-white outline-none placeholder:text-[#a1a1a1] focus:border-[#ec6b2f]"
+                  className="h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface-glass)] pe-3 ps-9 text-sm text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]"
                 />
               </div>
             </div>
@@ -101,7 +102,7 @@ export default async function ServicesPage({
             <div>
               <label
                 htmlFor="filter-category"
-                className="mb-1.5 block text-xs font-semibold text-[#d4d4d4]"
+                className="mb-1.5 block text-xs font-semibold text-[var(--text-soft)]"
               >
                 التصنيف
               </label>
@@ -109,7 +110,7 @@ export default async function ServicesPage({
                 id="filter-category"
                 name="category"
                 defaultValue={params.category ?? ""}
-                className="h-10 w-full rounded-full border border-white/15 bg-[#1f1f1f] px-3.5 text-sm text-white outline-none focus:border-[#ec6b2f]"
+                className="h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
               >
                 <option value="">جميع التصنيفات</option>
                 {categories.map((cat) => (
@@ -123,7 +124,7 @@ export default async function ServicesPage({
             <div>
               <label
                 htmlFor="filter-gov"
-                className="mb-1.5 block text-xs font-semibold text-[#d4d4d4]"
+                className="mb-1.5 block text-xs font-semibold text-[var(--text-soft)]"
               >
                 المحافظة
               </label>
@@ -131,7 +132,7 @@ export default async function ServicesPage({
                 id="filter-gov"
                 name="governorate"
                 defaultValue={params.governorate ?? ""}
-                className="h-10 w-full rounded-full border border-white/15 bg-[#1f1f1f] px-3.5 text-sm text-white outline-none focus:border-[#ec6b2f]"
+                className="h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
               >
                 <option value="">جميع المحافظات (18)</option>
                 {IRAQI_GOVERNORATES.map((gov) => (
@@ -145,7 +146,7 @@ export default async function ServicesPage({
             <div>
               <label
                 htmlFor="filter-price"
-                className="mb-1.5 block text-xs font-semibold text-[#d4d4d4]"
+                className="mb-1.5 block text-xs font-semibold text-[var(--text-soft)]"
               >
                 الحد الأقصى للسعر (د.ع)
               </label>
@@ -153,7 +154,7 @@ export default async function ServicesPage({
                 id="filter-price"
                 name="maxPrice"
                 defaultValue={params.maxPrice ?? ""}
-                className="h-10 w-full rounded-full border border-white/15 bg-[#1f1f1f] px-3.5 text-sm text-white outline-none focus:border-[#ec6b2f]"
+                className="h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
               >
                 <option value="">بدون حد</option>
                 <option value="25000">حتى 25,000 د.ع</option>
@@ -166,7 +167,7 @@ export default async function ServicesPage({
             <div>
               <label
                 htmlFor="filter-days"
-                className="mb-1.5 block text-xs font-semibold text-[#d4d4d4]"
+                className="mb-1.5 block text-xs font-semibold text-[var(--text-soft)]"
               >
                 مدة التسليم
               </label>
@@ -174,7 +175,7 @@ export default async function ServicesPage({
                 id="filter-days"
                 name="maxDays"
                 defaultValue={params.maxDays ?? ""}
-                className="h-10 w-full rounded-full border border-white/15 bg-[#1f1f1f] px-3.5 text-sm text-white outline-none focus:border-[#ec6b2f]"
+                className="h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
               >
                 <option value="">أي مدة</option>
                 <option value="1">يوم واحد</option>
@@ -195,11 +196,11 @@ export default async function ServicesPage({
         {/* Results Grid */}
         <div>
           {services.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/15 bg-[#171717] p-12 text-center">
-              <p className="text-base font-bold text-white">
+            <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center">
+              <p className="text-base font-bold text-[var(--text)]">
                 لا توجد خدمات مطابقة لخيارات البحث الحالية
               </p>
-              <p className="mt-2 text-sm text-[#a1a1a1]">
+              <p className="mt-2 text-sm text-[var(--text-muted)]">
                 جرّب تقليل الفلاتر أو البحث بكلمة أخرى.
               </p>
               <Link
