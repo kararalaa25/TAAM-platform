@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-vazirmatn), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-  --font-cairo: var(--font-cairo), sans-serif;
+  --font-vazirmatn: "Vazirmatn";
+  --font-cairo: "Cairo";
+  --font-sans: "Vazirmatn", "Cairo", ui-sans-serif, system-ui, sans-serif;
   --max-width-content: 1500px;
 }
 

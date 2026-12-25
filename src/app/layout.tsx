@@ -1,24 +1,9 @@
 import type { Metadata } from "next";
-import { Cairo, Vazirmatn } from "next/font/google";
 import { CurrencyProvider } from "@/components/marketplace/CurrencyProvider";
 import { ThemeProvider } from "@/components/marketplace/ThemeProvider";
 import { SiteHeader } from "@/components/marketplace/SiteHeader";
 import { SiteFooter } from "@/components/marketplace/SiteFooter";
 import "./globals.css";
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-vazirmatn",
-  display: "swap",
-});
-
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-cairo",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "تَمّ — سوق الخدمات المصغرة العراقي",
@@ -36,8 +21,20 @@ export default function RootLayout({
       lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className={`${vazirmatn.variable} ${cairo.variable} dark`}
+      className="dark"
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+        />
+      </head>
       <body className="min-h-screen flex flex-col font-sans antialiased">
         <ThemeProvider>
           <CurrencyProvider>
